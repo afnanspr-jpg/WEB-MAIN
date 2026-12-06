@@ -41,6 +41,14 @@
 
   $('#keluar').addEventListener('click', () => db.auth.signOut());
 
+  $('#gantiSandi').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const { error } = await db.auth.updateUser({ password: f.get('password') });
+    msg('#sandiPesan', error ? error.message : 'Kata sandi diperbarui.', !error);
+    if (!error) e.target.reset();
+  });
+
   async function load() {
     listBox.innerHTML = '<p class="mut">Memuat…</p>';
     const { data, error } = await db.from('articles').select('*').order('created_at', { ascending: false });
