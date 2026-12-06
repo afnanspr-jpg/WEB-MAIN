@@ -31,7 +31,11 @@
   $('#daftarForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const { error } = await db.auth.signUp({ email: f.get('email').trim(), password: f.get('password') });
+    const { error } = await db.auth.signUp({
+      email: f.get('email').trim(),
+      password: f.get('password'),
+      options: { emailRedirectTo: location.origin + '/admin.html' }
+    });
     msg('#pesan', error ? error.message : 'Akun dibuat. Cek email untuk konfirmasi, lalu masuk.', !error);
   });
 

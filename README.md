@@ -80,6 +80,11 @@ Tabel `articles` menyimpan judul, slug, ringkasan, isi Markdown, gambar, kategor
 - hanya email admin di tabel `admins` yang bisa **menulis, mengubah, dan menghapus**;
 - kunci *publishable* di `assets/js/supabase-config.js` aman dipakai di browser karena RLS yang membatasi akses.
 
+**Konfigurasi URL di Supabase** (Authentication → URL Configuration):
+
+- *Site URL*: `https://padukuhanputon.pages.dev`
+- *Redirect URLs*: `https://padukuhanputon.pages.dev/**` dan `http://localhost:3000/**` untuk pengembangan lokal
+
 ## 🚀 Menjalankan lokal
 
 ```bash
