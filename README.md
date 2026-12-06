@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/img/og-image.jpg" alt="Aliran Kali Opak di Padukuhan Puton" width="760">
+<img src="docs/preview.jpeg" alt="Tampilan beranda Padukuhan Puton" width="760">
 
 # Padukuhan Puton
 
