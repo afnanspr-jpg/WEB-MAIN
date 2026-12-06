@@ -188,7 +188,9 @@
 
   /* FAQ: buka dan tutup dengan tinggi beranimasi */
   if (M) $$('details').forEach((d) => {
-    const p = $('p', d), done = () => { gsap.set(p, { clearProps: 'height,paddingTop,paddingBottom' }); ScrollTrigger.refresh(); };
+    const p = $('p', d);
+    if (!p) return;
+    const done = () => { gsap.set(p, { clearProps: 'height,paddingTop,paddingBottom' }); ScrollTrigger.refresh(); };
     $('summary', d).addEventListener('click', (e) => {
       e.preventDefault();
       if (d.open) gsap.to(p, { height: 0, paddingTop: 0, paddingBottom: 0, duration: 0.45, ease: 'power3.inOut', onComplete: () => { d.open = false; done(); } });
