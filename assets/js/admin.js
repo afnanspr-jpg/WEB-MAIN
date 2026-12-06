@@ -98,9 +98,26 @@
       form.elements.status.value = a.status;
       form.elements.published_at.value = a.published_at ? new Date(a.published_at).toISOString().slice(0, 16) : '';
     }
+    preview(a ? a.cover_url : '');
     msg('#form-pesan', '', true);
     editor.showModal();
   }
+
+  const previewBox = $('#coverPreview'), previewImg = $('img', previewBox);
+  const preview = (src) => {
+    if (!src) { previewBox.hidden = true; previewImg.removeAttribute('src'); return; }
+    previewImg.src = src;
+    previewBox.hidden = false;
+  };
+  form.elements.cover_file.addEventListener('change', () => {
+    const f = form.elements.cover_file.files[0];
+    if (f) { preview(URL.createObjectURL(f)); form.elements.cover_url.value = ''; }
+  });
+  $('#hapusGambar').addEventListener('click', () => {
+    form.elements.cover_file.value = '';
+    form.elements.cover_url.value = '';
+    preview('');
+  });
 
   form.elements.title.addEventListener('input', () => {
     if (!editing && !form.elements.slug.value) form.elements.slug.value = slugify(form.elements.title.value);
@@ -109,6 +126,16 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(form);
+    const file = form.elements.cover_file.files[0];
+    let cover = f.get('cover_url').trim();
+    if (file) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const path = 'artikel/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+      msg('#form-pesan', 'Mengunggah gambar…', true);
+      const { error: upErr } = await db.storage.from('covers').upload(path, file, { cacheControl: '31536000', contentType: file.type });
+      if (upErr) { msg('#form-pesan', upErr.message, false); return; }
+      cover = db.storage.from('covers').getPublicUrl(path).data.publicUrl;
+    }
     const status = f.get('status');
     const pub = f.get('published_at');
     const row = {
@@ -116,7 +143,7 @@
       slug: f.get('slug').trim() || slugify(f.get('title')),
       excerpt: f.get('excerpt').trim(),
       content: f.get('content'),
-      cover_url: f.get('cover_url').trim(),
+      cover_url: cover,
       category: f.get('category').trim(),
       status,
       published_at: pub ? new Date(pub).toISOString() : (status === 'published' ? new Date().toISOString() : null)
