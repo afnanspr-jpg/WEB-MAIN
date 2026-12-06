@@ -230,6 +230,39 @@ dialog form{margin-top:14px}
 .bd{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--card);color:var(--mut);font-size:.78rem;font-weight:600}
 .ag[data-s=soon] .bd{border-color:var(--gold);color:var(--gold-ink);background:var(--gold-lt)}
 
+/* kabar: artikel dari Supabase */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.post{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);text-decoration:none;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.post:hover{transform:translateY(-3px);border-color:var(--outline)}
+.post-img{aspect-ratio:16/10;overflow:hidden;background:var(--sage)}
+.post-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.post:hover .post-img img{transform:scale(1.04)}
+.post-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:20px}
+.tag{align-self:flex-start;padding:4px 12px;border-radius:var(--r-full);background:var(--green-c);color:var(--green-ink);font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.post h3{margin:0;font-size:1.08rem}
+.post p{margin:0;font-size:.92rem;color:var(--mut)}
+.post time{margin-top:auto;padding-top:8px;font-size:.8rem;color:var(--mut)}
+.post-empty{color:var(--mut)}
+
+/* halaman artikel */
+.artikel{max-width:780px;margin-inline:auto;padding:clamp(32px,5vw,64px) 0 clamp(64px,8vw,96px)}
+.artikel-kembali{margin-bottom:20px;font-size:.9rem}
+.artikel-kembali a{color:var(--mut);text-decoration:none}
+.artikel-kembali a:hover{color:var(--ink)}
+.artikel h1{margin:12px 0 10px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+.artikel-meta{margin-bottom:24px;color:var(--mut);font-size:.9rem}
+.artikel-cover{margin:8px 0 28px;overflow:hidden;border-radius:var(--r-xl);background:var(--sage)}
+.artikel-cover img{width:100%;height:auto}
+.prose{font-size:1.02rem;line-height:1.75}
+.prose h2{margin:32px 0 12px;font-size:clamp(1.4rem,3vw,1.9rem)}
+.prose h3{margin:24px 0 10px}
+.prose p{margin:0 0 1em}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:.3em 0}
+.prose blockquote{margin:1.2em 0;padding-left:18px;border-left:4px solid var(--gold);color:var(--mut);font-size:1.05rem}
+.prose img{margin:1em 0;border-radius:var(--r-lg)}
+.prose a{color:var(--green)}
+
 /* tanya jawab */
 .qa{max-width:760px}
 details{padding:4px 0;border-top:1px solid var(--line)}

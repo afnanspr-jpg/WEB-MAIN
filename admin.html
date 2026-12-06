@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Kabar — Padukuhan Puton</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1f4a37">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="2" fill="none" stroke="#17332A" stroke-width="1.5"/><g fill="none" stroke="#B3862C" stroke-width="1.5"><circle cx="14" cy="14" r="7"/><circle cx="26" cy="14" r="7"/><circle cx="14" cy="26" r="7"/><circle cx="26" cy="26" r="7"/></g></svg>Padukuhan Puton</a>
+  <nav aria-label="Navigasi"><a href="index.html">Lihat situs</a></nav>
+</div></header>
+
+<main class="wrap admin">
+  <section id="login" class="login card">
+    <h1>Kelola Kabar</h1>
+    <p class="mut">Masuk dengan akun admin untuk menulis dan mengubah artikel.</p>
+    <form id="masuk" class="af">
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Masuk</button>
+    </form>
+    <p class="pesan" id="pesan" role="status"></p>
+    <details class="daftar-akun">
+      <summary>Belum punya akun admin?</summary>
+      <form id="daftarForm" class="af">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Kata sandi<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="btn gold" type="submit">Buat akun</button>
+      </form>
+    </details>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="dash-head">
+      <div>
+        <h1>Kabar dari Puton</h1>
+        <p class="mut">Masuk sebagai <b id="who"></b></p>
+      </div>
+      <div class="actions">
+        <button id="baru" class="btn" type="button">Tulis kabar</button>
+        <button id="keluar" class="btn line" type="button">Keluar</button>
+      </div>
+    </div>
+    <div id="daftar" class="daftar-list"></div>
+  </section>
+</main>
+
+<dialog id="editor" class="editor">
+  <form id="form" class="af">
+    <h2 id="judul-editor">Tulis kabar</h2>
+    <label>Judul<input name="title" required></label>
+    <label>Slug<input name="slug" placeholder="otomatis dari judul"></label>
+    <label>Ringkasan<textarea name="excerpt" rows="2"></textarea></label>
+    <label>Isi (Markdown)<textarea name="content" rows="10" required></textarea></label>
+    <label>Gambar (URL)<input name="cover_url" placeholder="assets/img/sawah.jpg"></label>
+    <div class="dua">
+      <label>Kategori<input name="category"></label>
+      <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Terbit</option></select></label>
+    </div>
+    <label>Tanggal terbit<input type="datetime-local" name="published_at"></label>
+    <p id="form-pesan" class="pesan" role="status"></p>
+    <div class="actions">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="btn line" type="button" id="tutup-editor">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

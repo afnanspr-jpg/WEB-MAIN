@@ -191,12 +191,10 @@
 <dialog id="lb" aria-label="Galeri foto"><img src="assets/img/kali-opak.jpg" alt=""><button class="nv prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button><button class="nv next" type="button" aria-label="Foto berikutnya">&rsaquo;</button><p></p><form method="dialog"><button class="btn gold">Tutup</button></form></dialog>
 
 <section class="sec" id="kegiatan"><div class="wrap">
-  <header class="head rv"><h2>Kabar dari Puton</h2><p>Agenda dan kegiatan warga sepanjang tahun. Jadwal dapat berubah, ikuti informasi dari perangkat padukuhan.</p></header>
-  <div class="chips"><button class="chip on" type="button" data-f="all" aria-pressed="true">Semua</button><button class="chip" type="button" data-f="soon" aria-pressed="false">Akan datang</button><button class="chip" type="button" data-f="done" aria-pressed="false">Selesai</button></div>
-  <!-- GANTI: sesuaikan agenda dengan kalender kegiatan padukuhan. Status dihitung otomatis dari tanggal. -->
-  <article class="ag rv"><time datetime="2026-11-25"><b>25</b>Nov 2026</time><div><h3>Posyandu dan penyuluhan keluarga</h3><p>Pemeriksaan balita dan penyuluhan gizi bersama kader PKK.</p><small class="mut">Kesehatan</small></div><span class="bd"></span></article>
-  <article class="ag rv"><time datetime="2026-08-17"><b>17</b>Agu 2026</time><div><h3>Karnaval dan lomba HUT ke-81 RI</h3><p>Semarak kemerdekaan di jalan kampung, dari lomba anak sampai karnaval warga.</p><small class="mut">Kemasyarakatan</small></div><span class="bd"></span></article>
-  <article class="ag rv"><time datetime="2026-07-12"><b>12</b>Jul 2026</time><div><h3>Merti Dusun Puton</h3><p>Kenduri, seni tradisi, dan doa bersama warga di kawasan Watu Ngelak.</p><small class="mut">Budaya</small></div><span class="bd"></span></article>
+  <header class="head rv"><h2>Kabar dari Puton</h2><p>Cerita, kegiatan, dan kabar terbaru warga Padukuhan Puton.</p></header>
+  <div class="posts" id="posts" aria-live="polite">
+    <p class="post-empty">Memuat kabar…</p>
+  </div>
 </div></section>
 
 <section class="sec alt" id="faq"><div class="wrap">
@@ -225,7 +223,7 @@
   <div class="wrap fgrid">
     <div><b>Padukuhan Puton</b><p>Satu dari 12 padukuhan di Kalurahan Trimulyo, Kapanewon Jetis, Kabupaten Bantul, Daerah Istimewa Yogyakarta.</p></div>
     <nav aria-label="Navigasi footer"><a href="#profil">Profil</a><a href="#infografis">Infografis</a><a href="#wisata">Wisata</a><a href="#lembaga">Lembaga</a><a href="#kegiatan">Kegiatan</a></nav>
-    <nav aria-label="Tautan luar"><a href="https://maps.app.goo.gl/SbbdahqF16grPDbi8?g_st=aw" target="_blank" rel="noopener">Lokasi di Google Maps</a><a href="https://trimulyo.bantulkab.go.id" target="_blank" rel="noopener">Kalurahan Trimulyo</a><a href="https://jadesta.kemenpar.go.id/desa/puton_watu_ngelak" target="_blank" rel="noopener">Desa Wisata Puton Watu Ngelak</a></nav>
+    <nav aria-label="Tautan luar"><a href="https://maps.app.goo.gl/SbbdahqF16grPDbi8?g_st=aw" target="_blank" rel="noopener">Lokasi di Google Maps</a><a href="https://trimulyo.bantulkab.go.id" target="_blank" rel="noopener">Kalurahan Trimulyo</a><a href="https://jadesta.kemenpar.go.id/desa/puton_watu_ngelak" target="_blank" rel="noopener">Desa Wisata Puton Watu Ngelak</a><a href="admin.html">Kelola kabar</a></nav>
   </div>
   <div class="wrap fbottom">
     <p>© <span id="year">2026</span> Padukuhan Puton.</p>
@@ -236,6 +234,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<script src="assets/js/supabase-config.js" defer></script>
+<script src="assets/js/kabar.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
