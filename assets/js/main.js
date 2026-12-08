@@ -1,7 +1,6 @@
 /* Padukuhan Puton: GSAP + ScrollTrigger + Lenis. Gerak memakai transform dan clip-path saja: tanpa gradien, tanpa transparansi. */
 (() => {
   'use strict';
-  const WA = ''; // GANTI: nomor WhatsApp dukuh, format 62812xxxxxxx (kosong = pilih kontak sendiri)
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const G = !!(window.gsap && window.ScrollTrigger);
@@ -214,13 +213,4 @@
   lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') view(gi - 1, -1); if (e.key === 'ArrowRight') view(gi + 1, 1); });
   lb.addEventListener('pointerdown', (e) => { sx = e.clientX; });
   lb.addEventListener('pointerup', (e) => { const d = e.clientX - sx; if (Math.abs(d) > 50) view(gi + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
-  lb.onclick = (e) => { if (e.target === lb) lb.close(); };
-
-  /* Formulir: kirim lewat WhatsApp */
-  $('#wa').onsubmit = (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const msg = `Halo Pak Dukuh, saya ${f.get('n')}. Keperluan: ${f.get('k')}.\n${f.get('m')}`;
-    open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-  };
 })();
