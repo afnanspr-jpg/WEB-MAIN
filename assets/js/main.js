@@ -11,7 +11,7 @@
   if (G) gsap.registerPlugin(ScrollTrigger); else document.documentElement.classList.remove('js');
 
   /* Lenis: gulir halus, disambung ke ticker GSAP */
-  const L = M && window.Lenis ? new Lenis({ lerp: 0.09 }) : null;
+  let L = M && window.Lenis ? new Lenis({ lerp: 0.09 }) : null;
   if (L) {
     L.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => L.raf(t * 1000));
@@ -34,6 +34,7 @@
   };
   mb.onclick = () => setMenu(!nav.classList.contains('open'));
   nav.onclick = (e) => e.target.closest('a') && setMenu(false);
+  matchMedia('(min-width:941px)').addEventListener('change', (e) => e.matches && nav.classList.contains('open') && setMenu(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
 
   /* Tautan jangkar: gulir halus lewat Lenis */
@@ -117,9 +118,6 @@
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
 
-  /* Foto wisata diberi bingkai tetap, tanpa paralaks */
-  $$('.photo img').forEach((img) => { const m = document.createElement('div'); m.className = 'mask'; img.replaceWith(m); m.append(img); });
-
   /* Muncul saat digulir: satu gerak naik yang sama, tanpa efek dekoratif */
   const batch = (sel, from) => {
     if (!M || !$(sel)) return;
@@ -130,21 +128,13 @@
   };
   const wipe = 'inset(0% 0% 100% 0%)';
   if (M) {
-    batch('h2, .head p, .quick .tile, .stats .wrap > div, .salam > :first-child, .salam > div > :not(h2):not(blockquote), .sec > .wrap > .cols > *, .sec > .cols > *, .trio .card, .g, .ag, .qa details, .fgrid > *, .fbottom > *', { y: 20 });
+    batch('h2, .head p, .quick .tile, .stats .wrap > div, .salam > :first-child, .salam > div > :not(h2):not(blockquote), .sec > .wrap > .cols > *, .sec > .cols > *, .trio .card, .g, .qa details, .fgrid > *, .fbottom > *', { y: 20 });
   }
 
   /* Tab dengan penanda geser */
   $$('[data-tabs]').forEach((box) => {
-    const list = $('[role=tablist]', box), tabs = $$('[role=tab]', box), pill = document.createElement('i');
-    pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true'); list.prepend(pill);
-    let cur = tabs[0];
-    const move = (t, anim) => {
-      const v = { x: t.offsetLeft, y: t.offsetTop, width: t.offsetWidth, height: t.offsetHeight };
-      if (M) gsap[anim ? 'to' : 'set'](pill, { ...v, duration: 0.55, ease: 'power4.out', overwrite: true });
-      else Object.assign(pill.style, { width: v.width + 'px', height: v.height + 'px', transform: `translate(${v.x}px,${v.y}px)` });
-    };
+    const tabs = $$('[role=tab]', box);
     const pick = (t, anim) => {
-      cur = t; move(t, anim);
       tabs.forEach((x) => {
         const on = x === t, p = $('#' + x.getAttribute('aria-controls'));
         x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; p.hidden = !on;
@@ -160,30 +150,7 @@
       };
     });
     pick(tabs[0], false);
-    addEventListener('resize', () => move(cur, false));
-    if (document.fonts) document.fonts.ready.then(() => move(cur, false));
   });
-
-  /* Grafik umur: jumlah atau persen */
-  $$('[data-mode]').forEach((b) => { b.onclick = () => {
-    $$('[data-mode]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    $$('.age').forEach((r) => { $('b', r).textContent = r.dataset[b.dataset.mode]; });
-    if (M) gsap.from('.age b', { y: -14, rotate: -6, duration: 0.5, stagger: 0.06, ease: 'back.out(2)', clearProps: 'transform' });
-  }; });
-
-  /* Agenda: status otomatis dan filter */
-  const today = new Date().setHours(0, 0, 0, 0);
-  $$('.ag').forEach((a) => {
-    const d = Math.round((new Date($('time', a).dateTime) - today) / 864e5), upc = d >= 0;
-    a.dataset.s = upc ? 'soon' : 'done';
-    $('.bd', a).textContent = !upc ? 'Selesai' : d === 0 ? 'Hari ini' : d + ' hari lagi';
-  });
-  $$('[data-f]').forEach((b) => { b.onclick = () => {
-    $$('[data-f]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    $$('.ag').forEach((a) => { a.hidden = b.dataset.f !== 'all' && a.dataset.s !== b.dataset.f; });
-    if (M) gsap.from($$('.ag:not([hidden])'), { y: 40, scale: 0.96, duration: 0.7, stagger: 0.1, ease: 'power4.out', clearProps: 'transform' });
-    if (G) ScrollTrigger.refresh();
-  }; });
 
   /* FAQ: buka dan tutup dengan tinggi beranimasi */
   if (M) $$('details').forEach((d) => {
