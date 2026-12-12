@@ -19,6 +19,8 @@
       return;
     }
     document.title = data.title + ' — Padukuhan Puton';
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.href = 'https://padukuhanputon.page/artikel?slug=' + encodeURIComponent(slug);
     const desc = document.querySelector('meta[name="description"]');
     if (desc && data.excerpt) desc.setAttribute('content', data.excerpt);
     const html = window.marked ? marked.parse(data.content || '') : esc(data.content).replace(/\n/g, '<br>');
