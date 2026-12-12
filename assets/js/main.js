@@ -1,30 +1,23 @@
-/* Padukuhan Puton: GSAP + ScrollTrigger + Lenis. Gerak memakai transform dan clip-path saja: tanpa gradien, tanpa transparansi. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const G = !!(window.gsap && window.ScrollTrigger);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const M = G && !calm; // gerak penuh: GSAP termuat dan pengguna tidak meminta gerak dikurangi
+  const M = G && !calm;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const out4 = (t) => 1 - Math.pow(1 - t, 4);
   if (G) gsap.registerPlugin(ScrollTrigger); else document.documentElement.classList.remove('js');
-
-  /* Lenis: gulir halus, disambung ke ticker GSAP */
   let L = M && window.Lenis ? new Lenis({ lerp: 0.09 }) : null;
   if (L) {
     L.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => L.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-
-  /* Sapaan, tanggal, tahun */
   const now = new Date(), hr = now.getHours();
   $('#hi').textContent = hr < 11 ? 'Sugeng enjang' : hr < 15 ? 'Sugeng siang' : hr < 18 ? 'Sugeng sonten' : 'Sugeng dalu';
   $('#dt').textContent = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full' }).format(now);
   $('#year').textContent = now.getFullYear();
-
-  /* Menu seluler */
   const nav = $('#nav'), mb = $('.menu'), hd = $('.top'), fab = $('.fab');
   const setMenu = (o) => {
     nav.classList.toggle('open', o);
@@ -36,8 +29,6 @@
   nav.onclick = (e) => e.target.closest('a') && setMenu(false);
   matchMedia('(min-width:941px)').addEventListener('change', (e) => e.matches && nav.classList.contains('open') && setMenu(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
-
-  /* Tautan jangkar: gulir halus lewat Lenis */
   $$('a[href^="#"]:not(.skip)').forEach((a) => a.addEventListener('click', (e) => {
     const t = a.hash.length > 1 && $(a.hash);
     if (!t) return;
@@ -47,23 +38,17 @@
     else t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }));
   fab.onclick = () => (L ? L.scrollTo(0, { duration: 1.6, easing: out4 }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
-
-  /* Pecah kata untuk judul bertirai */
   const split = (el) => {
     const t = el.textContent.trim();
     el.setAttribute('aria-label', t);
     el.innerHTML = t.split(/\s+/).map((w) => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
     return $$('.w > span', el);
   };
-
-  /* Hero: satu video latar; berhenti saat di luar layar atau gerak dikurangi */
   const vid = $('.slides video');
   if (vid) {
     if (calm) vid.pause();
     else new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: 0.05 }).observe(vid);
   }
-
-  /* Pembuka hero: satu gerak pendek, bukan koreografi panjang */
   if (G) gsap.set(['h1', '.lead', '.actions'], { visibility: 'visible' });
   if (M) {
     const words = split($('h1'));
@@ -72,8 +57,6 @@
       .from('.lead', { y: 18, duration: 0.7 }, 0.25)
       .from('.actions .btn', { y: 12, duration: 0.6, stagger: 0.06 }, 0.35);
   }
-
-  /* Gulir: progres, header, tombol ke atas, menu aktif */
   if (G) {
     const all = { start: 0, end: 'max' };
     gsap.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { ...all, scrub: calm ? true : 0.3 } });
@@ -99,8 +82,6 @@
     addEventListener('load', () => ScrollTrigger.refresh());
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
-
-  /* Muncul saat digulir: satu gerak naik yang sama, tanpa efek dekoratif */
   const batch = (sel, from) => {
     if (!M || !$(sel)) return;
     const to = {};
@@ -112,8 +93,6 @@
   if (M) {
     batch('h2, .head p, .quick .tile, .stats .wrap > div, .salam > :first-child, .salam > div > :not(h2):not(blockquote), .sec > .wrap > .cols > *, .sec > .cols > *, .trio .card, .g, .qa details, .fgrid > *, .fbottom > *', { y: 20 });
   }
-
-  /* Tab dengan penanda geser */
   $$('[data-tabs]').forEach((box) => {
     const tabs = $$('[role=tab]', box);
     const pick = (t, anim) => {
@@ -133,8 +112,6 @@
     });
     pick(tabs[0], false);
   });
-
-  /* FAQ: buka dan tutup dengan tinggi beranimasi */
   if (M) $$('details').forEach((d) => {
     const p = $('p', d);
     if (!p) return;
@@ -145,8 +122,6 @@
       else { d.open = true; gsap.from(p, { height: 0, paddingTop: 0, paddingBottom: 0, duration: 0.6, ease: 'power3.out', onComplete: done }); }
     });
   });
-
-  /* Galeri: 3 foto tampil dulu, tombol membuka sisanya; lightbox hanya foto yang terlihat */
   const lb = $('#lb'), big = $('img', lb);
   let gi = 0, sx = 0;
   const galGrid = $('.gal');

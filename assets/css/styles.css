@@ -1,4 +1,3 @@
-/* Padukuhan Puton — Material village edition. Solid colour only: no gradients, no transparency. */
 :root{
   --paper:#F7F4EC;
   --paper-2:#F1EEE3;
@@ -64,8 +63,6 @@ p+p{margin-top:1em}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .05em .16em}
 .w>span{display:inline-block}
 .js h1,.js .lead,.js .actions{visibility:hidden}
-
-/* tombol, kartu */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border:1px solid var(--green);border-radius:var(--r-full);background:var(--green);color:var(--on-dark);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .btn:hover{background:var(--green-c);border-color:var(--green-c);color:var(--green-ink);transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
@@ -78,8 +75,6 @@ p+p{margin-top:1em}
 .card p{font-size:.96rem;color:var(--mut)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,56px);align-items:start}
 .cols.one{grid-template-columns:1fr}
-
-/* header */
 .info{padding:0 16px;background:var(--deep);color:var(--on-dark-mut);font-size:.78rem;letter-spacing:.03em;text-transform:uppercase}
 .info .wrap{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
 .top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -97,8 +92,6 @@ p+p{margin-top:1em}
 .menu[aria-expanded=true] i:nth-child(2){transform:scaleX(0)}
 .menu[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .prog{position:absolute;left:0;bottom:-1px;z-index:1;display:block;width:100%;height:3px;border-radius:0 3px 3px 0;background:var(--gold);transform:scaleX(0);transform-origin:left}
-
-/* hero */
 .hero{position:relative;min-height:min(84svh,700px);display:flex;align-items:center;margin:0 clamp(0px,1.2vw,16px);border-radius:var(--r-xl);background:var(--deep);color:var(--on-dark);overflow:hidden}
 .slides{position:absolute;top:0;bottom:0;right:0;width:56%;background:var(--deep)}
 .slides::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--dark-line)}
@@ -108,8 +101,6 @@ p+p{margin-top:1em}
 h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:.98;color:var(--on-dark);letter-spacing:-.035em;text-wrap:balance}
 .lead{margin-top:20px;font-size:1.05rem;color:var(--on-dark-mut)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-/* jalan pintas, statistik */
 .quick{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(16px,2.4vw,22px)}
 .tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;gap:2px 14px;padding:16px 18px;border-radius:var(--r-lg);background:var(--paper-2);text-decoration:none;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .tile:hover{background:var(--sage);transform:translateY(-2px)}
@@ -123,16 +114,12 @@ h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:.98;color:var(--on-dark);let
 .stats .wrap>div:last-child{border-right:0}
 .stats b{display:block;font-size:clamp(1.9rem,3.6vw,2.6rem);color:var(--gold-lt)}
 .stats span{color:var(--on-dark-mut);font-size:.88rem;font-weight:500}
-
-/* nilai Puton Maton */
 .motto{background:var(--paper)}
 .mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .mv{display:grid;align-content:start;gap:14px;padding:20px 18px;border-radius:var(--r-lg);background:var(--paper-2)}
 .mv:nth-child(odd){background:var(--sage)}
 .mat i{display:block;width:14px;height:14px;border-radius:var(--r-full);background:var(--gold)}
 .mat h3{margin:0;font-size:1.16rem}
-
-/* sambutan */
 .salam{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,64px);align-items:center}
 .arch{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-xl);background:var(--sage)}
 .arch img{width:100%;height:100%;object-fit:cover}
@@ -141,8 +128,6 @@ blockquote{margin:0 0 18px;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.35
 .salam h2{margin-bottom:18px}
 .sign{display:flex;align-items:center;gap:14px;margin-top:20px}
 .sign i{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-full);background:var(--gold);color:var(--gold-ink);font:700 1.1rem "Plus Jakarta Sans",system-ui,sans-serif;font-style:normal}
-
-/* tab, daftar, peta, foto */
 [data-tabs]{min-width:0}
 [role=tablist]{position:relative;display:flex;flex-wrap:wrap;gap:4px;width:100%;margin-bottom:26px}
 [role=tab]{position:relative;padding:10px 16px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--card);color:var(--mut);font-weight:600;font-size:.92rem;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
@@ -157,8 +142,6 @@ blockquote{margin:0 0 18px;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.35
 .map iframe{width:100%;height:100%;border:0}
 .photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-lg);background:var(--sage)}
 .photo .cap{margin-top:16px}
-
-/* grafik */
 .split{display:flex;height:12px;margin-top:20px;overflow:hidden;border-radius:var(--r-full);background:var(--sage-2)}
 .card.gender .split{height:16px;margin-top:26px}
 .card.gender .leg{justify-content:space-between;gap:12px 24px;margin-top:18px;font-size:.95rem}
@@ -167,7 +150,6 @@ blockquote{margin:0 0 18px;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.35
 .leg{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:.9rem}
 .leg i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:var(--r-full);background:var(--green)}
 .leg i.b{background:var(--gold)}
-/* kartu tiga, lembaga */
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .trio.tiga{grid-template-columns:repeat(3,1fr)}
 .trio.empat{grid-template-columns:repeat(4,1fr)}
@@ -190,8 +172,6 @@ blockquote{margin:0 0 18px;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.35
 .who dd span{display:block;line-height:1.5}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:32px}
 .cta .cap{margin:0}
-
-/* galeri */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .g{position:relative;padding:0;overflow:hidden;border:0;border-radius:var(--r-lg);background:var(--sage);cursor:zoom-in;aspect-ratio:16/10}
 .g img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
@@ -210,8 +190,6 @@ dialog form{margin-top:14px}
 .nv:hover{background:var(--gold);color:var(--gold-ink)}
 .prev{left:-4px}
 .next{right:-4px}
-
-/* kabar: artikel dari Supabase */
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .post{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);text-decoration:none;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 .post:hover{transform:translateY(-3px);border-color:var(--outline)}
@@ -224,8 +202,6 @@ dialog form{margin-top:14px}
 .post p{margin:0;font-size:.92rem;color:var(--mut)}
 .post time{margin-top:auto;padding-top:8px;font-size:.8rem;color:var(--mut)}
 .post-empty{color:var(--mut)}
-
-/* halaman artikel */
 .artikel{max-width:780px;margin-inline:auto;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,72px)}
 .artikel-kembali{margin-bottom:20px;font-size:.9rem}
 .artikel-kembali a{color:var(--mut);text-decoration:none}
@@ -243,8 +219,6 @@ dialog form{margin-top:14px}
 .prose blockquote{margin:1.2em 0;padding-left:18px;border-left:4px solid var(--gold);color:var(--mut);font-size:1.05rem}
 .prose img{margin:1em 0;border-radius:var(--r-lg)}
 .prose a{color:var(--green)}
-
-/* tanya jawab */
 .qa{max-width:760px}
 details{padding:4px 0;border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -253,8 +227,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:50%;translate:0 -50%;font-size:1.4rem;line-height:1;color:var(--gold-deep);transition:rotate .3s var(--ease)}
 details[open] summary::after{rotate:45deg}
 details p{margin:0;padding:0 44px 14px 0;color:var(--mut)}
-
-/* footer, tombol ke atas */
 .site-footer{padding:clamp(40px,5vw,56px) 0 22px;background:var(--deep);color:var(--on-dark-mut);font-size:.92rem}
 .batik{height:30px;overflow:hidden;border-top:1px solid var(--dark-line);background:var(--deep);color:var(--gold)}
 .batik svg{display:block}
@@ -272,8 +244,6 @@ details p{margin:0;padding:0 44px 14px 0;color:var(--mut)}
 .fab svg{width:100%;height:100%;fill:none;stroke:var(--gold-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fab circle{stroke:var(--gold);stroke-width:1.5}
 .fab circle+circle{stroke:var(--gold-ink);stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center}
-
-/* semua ukuran layar */
 @media (min-width:1500px){.wrap{width:min(1160px,100% - 72px)}}
 @media (min-width:1900px){body{font-size:17px}.wrap{width:min(1240px,100% - 96px)}}
 @media (max-width:940px){

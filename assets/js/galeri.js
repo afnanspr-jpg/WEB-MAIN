@@ -1,5 +1,3 @@
-/* Galeri Puton dari Supabase. Beranda (data-preview): 3 foto pertama tampil.
-   Halaman galeri.html: semua foto tampil. Kosong/gagal: foto bawaan HTML tetap dipakai. */
 (() => {
   'use strict';
   const grid = document.getElementById('galGrid');
@@ -7,7 +5,6 @@
   const preview = grid.hasAttribute('data-preview');
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
   (async () => {
     const { data, error } = await db
       .from('gallery')
@@ -20,8 +17,6 @@
       return `<button class="g${preview && i >= 3 ? ' extra' : ''}" type="button"><img src="${esc(g.image_url)}" sizes="(max-width:760px) 50vw, 400px" data-c="${esc(cap)}" alt="${esc(cap)}" loading="lazy"></button>`;
     }).join('');
   })();
-
-  /* Lightbox hanya di halaman galeri penuh (di beranda ditangani main.js) */
   const lb = document.getElementById('lb');
   if (!preview && lb) {
     const big = lb.querySelector('img'), cap = lb.querySelector('p');

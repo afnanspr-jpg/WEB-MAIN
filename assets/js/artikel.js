@@ -1,4 +1,3 @@
-/* Halaman artikel lengkap: ambil satu artikel dari Supabase berdasarkan slug. */
 (() => {
   'use strict';
   const box = document.getElementById('artikel');
@@ -7,7 +6,6 @@
   const fmt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = new URLSearchParams(location.search).get('slug');
-
   (async () => {
     if (!slug) { box.innerHTML = '<h1>Artikel tidak ditemukan</h1><p><a href="index.html#kegiatan">Kembali ke Kabar dari Puton</a></p>'; return; }
     const { data, error } = await db

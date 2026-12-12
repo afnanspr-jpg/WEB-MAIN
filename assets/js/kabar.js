@@ -1,4 +1,3 @@
-/* Kabar dari Puton: daftar artikel dari Supabase. */
 (() => {
   'use strict';
   const box = document.getElementById('posts');
@@ -6,7 +5,6 @@
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const fmt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
   (async () => {
     const { data, error } = await db
       .from('articles')

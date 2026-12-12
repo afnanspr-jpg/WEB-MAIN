@@ -109,10 +109,6 @@ npx wrangler pages deploy . --project-name padukuhanputon --branch main
 
 Versi lama (Netlify): [padukuhanputon.netlify.app](https://padukuhanputon.netlify.app)
 
-## 🙏 Kredit
-
-Foto Kali Opak dan Watu Ngelak oleh **Crisco 1492**, sawah oleh **Cahyo Ramadhani**, dengan lisensi [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
-
 <div align="center">
-<sub>Dibuat dengan ❤️ oleh warga Padukuhan Puton · © 2026 Padukuhan Puton</sub>
+<sub>© 2026 Padukuhan Puton made with love</sub>
 </div>

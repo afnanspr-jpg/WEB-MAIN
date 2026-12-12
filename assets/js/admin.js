@@ -1,4 +1,3 @@
-/* Dashboard admin: kelola artikel di Supabase. Akses tulis dibatasi RLS. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -7,10 +6,8 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const login = $('#login'), dash = $('#dash'), listBox = $('#daftar'), editor = $('#editor'), form = $('#form');
   let rows = [], editing = null;
-
   const msg = (sel, text, ok) => { const p = $(sel); p.textContent = text; p.dataset.ok = ok ? '1' : '0'; };
   const slugify = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
   const show = (session) => {
     const on = !!session;
     login.hidden = on;
@@ -19,7 +16,6 @@
   };
   db.auth.onAuthStateChange((_e, session) => show(session));
   db.auth.getSession().then(({ data }) => show(data.session));
-
   $('#masuk').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -27,9 +23,7 @@
     const { error } = await db.auth.signInWithPassword({ email: f.get('email').trim(), password: f.get('password') });
     if (error) msg('#pesan', error.message, false);
   });
-
   $('#keluar').addEventListener('click', () => db.auth.signOut());
-
   $('#gantiSandi').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -37,7 +31,6 @@
     msg('#sandiPesan', error ? error.message : 'Kata sandi diperbarui.', !error);
     if (!error) e.target.reset();
   });
-
   async function load() {
     listBox.innerHTML = '<p class="mut">Memuat…</p>';
     const { data, error } = await db.from('articles').select('*').order('created_at', { ascending: false });
@@ -58,7 +51,6 @@
         </div>
       </article>`).join('');
   }
-
   listBox.addEventListener('click', async (e) => {
     const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
     if (ed) openEditor(rows.find((r) => r.id === ed.dataset.edit));
@@ -69,10 +61,8 @@
       if (error) alert(error.message); else load();
     }
   });
-
   $('#baru').addEventListener('click', () => openEditor(null));
   $('#tutup-editor').addEventListener('click', () => editor.close());
-
   function openEditor(a) {
     editing = a;
     $('#judul-editor').textContent = a ? 'Ubah kabar' : 'Tulis kabar';
@@ -91,7 +81,6 @@
     msg('#form-pesan', '', true);
     editor.showModal();
   }
-
   const previewBox = $('#coverPreview'), previewImg = $('img', previewBox);
   const preview = (src) => {
     if (!src) { previewBox.hidden = true; previewImg.removeAttribute('src'); return; }
@@ -107,11 +96,9 @@
     form.elements.cover_url.value = '';
     preview('');
   });
-
   form.elements.title.addEventListener('input', () => {
     if (!editing && !form.elements.slug.value) form.elements.slug.value = slugify(form.elements.title.value);
   });
-
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(form);
@@ -143,8 +130,6 @@
     editor.close();
     load();
   });
-
-  /* Galeri Puton: tambah foto (otomatis dikompres) dan hapus foto */
   const galList = $('#galeriList'), galForm = $('#galeriForm');
   async function loadGaleri() {
     galList.innerHTML = '<p class="mut">Memuat galeri…</p>';
