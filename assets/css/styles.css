@@ -169,17 +169,22 @@ blockquote{margin:0 0 18px;font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.35
 .leg i.b{background:var(--gold)}
 /* kartu tiga, lembaga */
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-@media (max-width:620px){.trio{grid-template-columns:1fr}}
+.trio.tiga{grid-template-columns:repeat(3,1fr)}
+.trio.empat{grid-template-columns:repeat(4,1fr)}
+.trio .card{display:flex;flex-direction:column}
+@media (max-width:1100px){.trio.empat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.trio.tiga{grid-template-columns:1fr}}
+@media (max-width:620px){.trio,.trio.empat{grid-template-columns:1fr}}
 .cols+.trio{margin-top:40px}
 .trio .card h3::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:var(--r-full);background:var(--c,var(--gold));vertical-align:middle}
 .trio ul{list-style:none;margin-top:16px;padding:0}
 .trio li{padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
 #lembaga .card p,#lembaga .card .mut{color:var(--mut)}
-.who{margin-top:18px;border-top:1px solid var(--line)}
+.who{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
 .who summary{min-height:0;padding:14px 34px 12px 0;font-size:.9rem;color:var(--ink)}
 .who summary::after{right:2px;font-size:1.25rem;color:var(--gold-deep)}
 .who dl{margin:0 0 6px;font-size:.88rem}
-.who dl>div{display:grid;grid-template-columns:6.8rem 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.who dl>div{display:grid;grid-template-columns:5.8rem 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .who dt{color:var(--mut);font-weight:600}
 .who dd{margin:0}
 .who dd span{display:block;line-height:1.5}
