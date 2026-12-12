@@ -22,6 +22,3 @@
 
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
-
-https://padukuhanputon.pages.dev/*
-  Link: <https://padukuhanputon.page/>; rel="canonical"

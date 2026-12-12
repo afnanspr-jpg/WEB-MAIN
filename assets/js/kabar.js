@@ -16,7 +16,7 @@
       return;
     }
     box.innerHTML = data.map((a) => `
-      <a class="post" href="artikel.html?slug=${encodeURIComponent(a.slug)}">
+      <a class="post" href="/artikel?slug=${encodeURIComponent(a.slug)}">
         ${a.cover_url ? `<div class="post-img"><img src="${esc(a.cover_url)}" alt="" loading="lazy" decoding="async"></div>` : ''}
         <div class="post-body">
           ${a.category ? `<span class="tag">${esc(a.category)}</span>` : ''}

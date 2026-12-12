@@ -87,7 +87,7 @@ Tabel `articles` menyimpan judul, slug, ringkasan, isi Markdown, gambar, kategor
 **Konfigurasi URL di Supabase** (Authentication → URL Configuration):
 
 - *Site URL*: `https://padukuhanputon.page`
-- *Redirect URLs*: `https://padukuhanputon.page/**`, `https://padukuhanputon.pages.dev/**`, dan `http://localhost:3000/**` untuk pengembangan lokal
+- *Redirect URLs*: `https://padukuhanputon.page/**` dan `http://localhost:3000/**` untuk pengembangan lokal
 
 ## 🚀 Menjalankan lokal
 
@@ -104,7 +104,7 @@ npx serve .
 
 ## ☁️ Deployment · Cloudflare Pages
 
-Situs terpasang di Cloudflare Pages: **[padukuhanputon.page](https://padukuhanputon.page)** (juga tersedia di [padukuhanputon.pages.dev](https://padukuhanputon.pages.dev))
+Situs terpasang di Cloudflare Pages: **[padukuhanputon.page](https://padukuhanputon.page)**. Alamat `padukuhanputon.pages.dev` dialihkan 301 ke domain utama lewat `_middleware.js`.
 
 ```bash
 npx wrangler login
