@@ -311,6 +311,7 @@ details p{margin:0;padding:0 44px 20px 0;color:var(--mut)}
 }
 @media (max-width:420px){
   .wrap{width:calc(100% - 36px)}
+  .top .wrap{height:auto;min-height:76px;flex-wrap:wrap;gap:8px 16px;padding:10px 0}
   .tile{padding:16px}
   .card,.form{padding:20px}
   .actions .btn{flex:1 1 100%}
