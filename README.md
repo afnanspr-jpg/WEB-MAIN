@@ -114,5 +114,5 @@ npx wrangler pages deploy . --project-name padukuhanputon --branch main
 Versi lama (Netlify): [padukuhanputon.netlify.app](https://padukuhanputon.netlify.app)
 
 <div align="center">
-<sub>© 2026 Padukuhan Puton made with love</sub>
+<sub>© 2026 Padukuhan Puton</sub>
 </div>
