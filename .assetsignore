@@ -1,5 +1,11 @@
-.playwright-mcp
-docs
-_preview.html
-README.md
-.wrangler
+/.playwright-mcp
+/.playwright-mcp/
+/.playwright-mcp/**
+/docs
+/docs/
+/docs/**
+/_preview.html
+/README.md
+/.wrangler
+/.wrangler/
+/.wrangler/**
