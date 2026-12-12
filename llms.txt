@@ -1,0 +1,34 @@
+# Padukuhan Puton
+
+> Padukuhan Puton adalah padukuhan di Kalurahan Trimulyo, Kapanewon Jetis, Kabupaten Bantul, Daerah Istimewa Yogyakarta, Indonesia. Situs ini memuat profil padukuhan, lembaga warga, kisah Desa Wisata Puton Watu Ngelak, galeri kegiatan, dan kabar terbaru warga.
+
+Base URL: https://padukuhanputon.page/
+
+Konteks singkat:
+
+- Nama tempat: Padukuhan Puton (sering disebut "Puton" atau "Desa Puton").
+- Letak: Kalurahan Trimulyo, Kapanewon Jetis, Kabupaten Bantul, D.I. Yogyakarta, sekitar 15 km ke selatan pusat Kota Yogyakarta, di tepi Kali Opak.
+- Kode pos: 55781.
+- Kepala Dukuh: Riwang Arumsasi.
+- Jumlah warga: 1.353 jiwa (684 laki-laki, 669 perempuan), terbagi dalam 9 RT.
+- Nilai warga: Puton Maton, yaitu Mandiri, Agamis, Tangguh, Optimis, Nyaman.
+- Wisata: Desa Wisata Puton Watu Ngelak, dengan petilasan Watu Ngelak yang dikaitkan dengan perjalanan Sultan Agung.
+- Hasil bumi: padi dan durian.
+- Bahasa: Indonesia, dengan sebagian warga berbahasa Jawa.
+
+## Halaman utama
+
+- [Beranda](https://padukuhanputon.page/): profil padukuhan, sambutan Dukuh, data kependudukan, struktur lembaga warga, wisata Watu Ngelak, galeri, kabar, dan pertanyaan umum.
+- [Galeri](https://padukuhanputon.page/galeri): kumpulan foto kegiatan warga Padukuhan Puton.
+
+## Sumber terkait
+
+- [Desa Wisata Puton Watu Ngelak](https://jadesta.kemenpar.go.id/desa/puton_watu_ngelak): profil resmi desa wisata dari Kementerian Pariwisata.
+- [Kalurahan Trimulyo](https://trimulyo.bantulkab.go.id): pemerintahan kalurahan tempat Puton berada.
+- [Jelajah Bantul](https://jelajahbantul.bantulkab.go.id/listings/Puton): potensi wisata Puton.
+- [Lokasi di Google Maps](https://maps.app.goo.gl/SbbdahqF16grPDbi8?g_st=aw)
+
+## Catatan
+
+- Halaman [Kelola Kabar](https://padukuhanputon.page/admin) adalah dashboard admin dan tidak untuk diindeks.
+- Kabar dimuat secara dinamis dari basis data; tautan artikel berbentuk https://padukuhanputon.page/artikel?slug=<slug>.

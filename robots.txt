@@ -1,4 +1,12 @@
+# Padukuhan Puton
+# https://padukuhanputon.page
 User-agent: *
 Allow: /
 
-Sitemap: https://padukuhanputon.pages.dev/sitemap.xml
+# Dashboard admin: bukan konten publik.
+Disallow: /admin
+
+# LLM/AI agents: ringkasan situs tersedia di /llms.txt
+# (robots.txt tidak memiliki direktif resmi untuk llms.txt)
+
+Sitemap: https://padukuhanputon.page/sitemap.xml

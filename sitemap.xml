@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://padukuhanputon.pages.dev/</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://padukuhanputon.pages.dev/assets/img/kali-opak.webp</image:loc></image:image><image:image><image:loc>https://padukuhanputon.pages.dev/assets/img/watu-ngelak.webp</image:loc></image:image><image:image><image:loc>https://padukuhanputon.pages.dev/assets/img/og-image.jpg</image:loc></image:image></url>
-<url><loc>https://padukuhanputon.pages.dev/galeri.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url>
+    <loc>https://padukuhanputon.page/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/watu-ngelak.webp</image:loc><image:title>Watu Ngelak di tepi Kali Opak</image:title></image:image>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/kali-opak.webp</image:loc><image:title>Kali Opak, Padukuhan Puton</image:title></image:image>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/og-image.jpg</image:loc><image:title>Padukuhan Puton, Bantul</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://padukuhanputon.page/galeri</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/galeri-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/galeri-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://padukuhanputon.page/assets/img/galeri-3.webp</image:loc></image:image>
+  </url>
 </urlset>

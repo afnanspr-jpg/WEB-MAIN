@@ -7,12 +7,12 @@
 **Rumah warga di tepi Kali Opak · Desa Wisata Puton Watu Ngelak**
 Trimulyo, Jetis, Bantul, Daerah Istimewa Yogyakarta
 
-[![Cloudflare Pages](https://img.shields.io/badge/Live-padukuhanputon.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://padukuhanputon.pages.dev)
+[![Cloudflare Pages](https://img.shields.io/badge/Live-padukuhanputon.page-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://padukuhanputon.page)
 [![Supabase](https://img.shields.io/badge/Data-Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![HTML5](https://img.shields.io/badge/HTML-CSS-JS-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#-teknologi)
 [![Responsive](https://img.shields.io/badge/Responsive-320px→1920px-1F4A37?style=for-the-badge)](#-fitur)
 
-[🌐 **Buka situs**](https://padukuhanputon.pages.dev) · [📰 Kabar dari Puton](https://padukuhanputon.pages.dev/#kegiatan) · [🔐 Kelola kabar](https://padukuhanputon.pages.dev/admin.html) · [💻 Repo GitHub](https://github.com/afnanspr-jpg/WEB-MAIN)
+[🌐 **Buka situs**](https://padukuhanputon.page) · [📰 Kabar dari Puton](https://padukuhanputon.page/#kegiatan) · [🔐 Kelola kabar](https://padukuhanputon.page/admin) · [💻 Repo GitHub](https://github.com/afnanspr-jpg/WEB-MAIN)
 
 <sub>Mandiri · Agamis · Tangguh · Optimis · Nyaman</sub>
 
@@ -44,7 +44,7 @@ Website profil **Padukuhan Puton**, satu dari 12 padukuhan di Kalurahan Trimulyo
 | Gerak | [GSAP](https://gsap.com) + ScrollTrigger, [Lenis](https://github.com/darkroomengineering/lenis) |
 | Data | [Supabase](https://supabase.com) — Postgres, Auth, Row Level Security |
 | Artikel | Markdown dirender dengan [marked](https://marked.js.org) dan diamankan [DOMPurify](https://github.com/cure53/DOMPurify) |
-| Hosting | [Cloudflare Pages](https://padukuhanputon.pages.dev) |
+| Hosting | [Cloudflare Pages](https://padukuhanputon.page) |
 
 ## 📁 Struktur proyek
 
@@ -56,6 +56,10 @@ WEB-MAIN/
 ├── favicon.svg
 ├── robots.txt
 ├── sitemap.xml
+├── llms.txt                # ringkasan situs untuk LLM/AI agent
+├── 404.html                # halaman tidak ditemukan
+├── .well-known/ard.json    # manifest Agentic Resource Discovery
+├── _headers                # header HTTP & Content-Type (Cloudflare Pages)
 ├── assets/
 │   ├── css/
 │   │   ├── styles.css      # desain situs
@@ -82,8 +86,8 @@ Tabel `articles` menyimpan judul, slug, ringkasan, isi Markdown, gambar, kategor
 
 **Konfigurasi URL di Supabase** (Authentication → URL Configuration):
 
-- *Site URL*: `https://padukuhanputon.pages.dev`
-- *Redirect URLs*: `https://padukuhanputon.pages.dev/**` dan `http://localhost:3000/**` untuk pengembangan lokal
+- *Site URL*: `https://padukuhanputon.page`
+- *Redirect URLs*: `https://padukuhanputon.page/**`, `https://padukuhanputon.pages.dev/**`, dan `http://localhost:3000/**` untuk pengembangan lokal
 
 ## 🚀 Menjalankan lokal
 
@@ -100,7 +104,7 @@ npx serve .
 
 ## ☁️ Deployment · Cloudflare Pages
 
-Situs terpasang di Cloudflare Pages: **[padukuhanputon.pages.dev](https://padukuhanputon.pages.dev)**
+Situs terpasang di Cloudflare Pages: **[padukuhanputon.page](https://padukuhanputon.page)** (juga tersedia di [padukuhanputon.pages.dev](https://padukuhanputon.pages.dev))
 
 ```bash
 npx wrangler login
