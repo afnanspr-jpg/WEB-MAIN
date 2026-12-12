@@ -146,16 +146,34 @@
     });
   });
 
-  /* Galeri: panah, papan ketik, dan geser */
-  const lb = $('#lb'), gs = $$('.g img'), big = $('img', lb);
+  /* Galeri: 3 foto tampil dulu, tombol membuka sisanya; lightbox hanya foto yang terlihat */
+  const lb = $('#lb'), big = $('img', lb);
   let gi = 0, sx = 0;
+  const galGrid = $('.gal'), galActions = $('#galeri-actions');
+  if (galActions) galActions.hidden = false;
+  const visibleGal = () => $$('.g img', galGrid).filter((img) => getComputedStyle(img.parentNode).display !== 'none');
   const view = (n, d = 0) => {
+    const gs = visibleGal();
     gi = (n + gs.length) % gs.length;
     big.src = gs[gi].src; big.alt = gs[gi].alt;
     $('p', lb).textContent = (gi + 1) + ' / ' + gs.length + '. ' + gs[gi].dataset.c;
     if (M) gsap.from(big, { x: d * 100, rotate: d ? d * 2 : -3, scale: d ? 0.92 : 0.8, duration: 0.7, ease: 'power4.out', clearProps: 'transform' });
   };
-  gs.forEach((img, n) => { img.parentNode.onclick = () => { if (lb.showModal) { lb.showModal(); if (L) L.stop(); view(n); } else open(img.src, '_blank', 'noopener'); }; });
+  document.addEventListener('click', (e) => {
+    const tgl = e.target.closest('#galeri-toggle');
+    if (tgl) {
+      const open = galGrid.classList.toggle('open');
+      tgl.setAttribute('aria-expanded', open);
+      tgl.textContent = open ? 'Tutup Gallery' : 'Lihat Gallery Lengkap';
+      if (G) ScrollTrigger.refresh();
+      return;
+    }
+    const gbtn = e.target.closest('.gal .g');
+    if (!gbtn) return;
+    const img = gbtn.querySelector('img');
+    if (lb.showModal) { lb.showModal(); if (L) L.stop(); view(visibleGal().indexOf(img)); }
+    else open(img.src, '_blank', 'noopener');
+  });
   lb.addEventListener('close', () => { if (L) L.start(); });
   $('.prev', lb).onclick = () => view(gi - 1, -1);
   $('.next', lb).onclick = () => view(gi + 1, 1);

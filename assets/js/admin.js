@@ -15,7 +15,7 @@
     const on = !!session;
     login.hidden = on;
     dash.hidden = !on;
-    if (on) { $('#who').textContent = session.user.email; load(); }
+    if (on) { $('#who').textContent = session.user.email; load(); loadGaleri(); }
   };
   db.auth.onAuthStateChange((_e, session) => show(session));
   db.auth.getSession().then(({ data }) => show(data.session));
@@ -153,5 +153,63 @@
     if (error) { msg('#form-pesan', error.message, false); return; }
     editor.close();
     load();
+  });
+
+  /* Galeri Puton: tambah foto (otomatis dikompres) dan hapus foto */
+  const galList = $('#galeriList'), galForm = $('#galeriForm');
+  async function loadGaleri() {
+    galList.innerHTML = '<p class="mut">Memuat galeri…</p>';
+    const { data, error } = await db.from('gallery').select('*').order('created_at', { ascending: false });
+    if (error) { galList.innerHTML = '<p class="pesan" data-ok="0">' + esc(error.message) + '</p>'; return; }
+    if (!data.length) { galList.innerHTML = '<p class="mut">Belum ada foto galeri.</p>'; return; }
+    galList.innerHTML = data.map((g) => `
+      <div class="galeri-item">
+        <img src="${esc(g.image_url)}" alt="" loading="lazy">
+        <span>${esc(g.caption || 'Tanpa keterangan')}</span>
+        <button class="btn line danger" type="button" data-galdel="${g.id}">Hapus</button>
+      </div>`).join('');
+  }
+  galList.addEventListener('click', async (e) => {
+    const del = e.target.closest('[data-galdel]');
+    if (!del) return;
+    if (!confirm('Hapus foto ini dari galeri?')) return;
+    const { data, error } = await db.from('gallery').delete().eq('id', del.dataset.galdel).select('image_url');
+    if (error) { alert(error.message); return; }
+    const url = data && data[0] ? data[0].image_url : '';
+    const path = (url.split('/object/public/covers/')[1] || '').split('?')[0];
+    if (path) await db.storage.from('covers').remove([decodeURIComponent(path)]);
+    loadGaleri();
+  });
+  galForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(galForm);
+    const file = galForm.elements.gal_file.files[0];
+    let url = f.get('gal_url').trim();
+    if (file) {
+      msg('#galeriPesan', 'Menyiapkan foto…', true);
+      let blob = null, ext = 'webp';
+      try {
+        const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, 1200 / bmp.width, 1600 / bmp.height);
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(bmp.width * scale));
+        c.height = Math.max(1, Math.round(bmp.height * scale));
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.8));
+        if (!blob || blob.type !== 'image/webp') { blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85)); ext = 'jpg'; }
+      } catch { blob = null; }
+      if (!blob) { blob = file; ext = (file.name.split('.').pop() || 'jpg').toLowerCase(); }
+      const path = 'galeri/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+      msg('#galeriPesan', 'Mengunggah foto…', true);
+      const { error: upErr } = await db.storage.from('covers').upload(path, blob, { cacheControl: '31536000', contentType: blob.type || file.type });
+      if (upErr) { msg('#galeriPesan', upErr.message, false); return; }
+      url = db.storage.from('covers').getPublicUrl(path).data.publicUrl;
+    }
+    if (!url) { msg('#galeriPesan', 'Unggah foto atau isi URL gambar dulu.', false); return; }
+    const { error } = await db.from('gallery').insert({ image_url: url, caption: f.get('gal_caption').trim() });
+    if (error) { msg('#galeriPesan', error.message, false); return; }
+    galForm.reset();
+    msg('#galeriPesan', 'Foto ditambahkan ke galeri.', true);
+    loadGaleri();
   });
 })();

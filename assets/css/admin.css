@@ -45,3 +45,10 @@
   .admin{padding-top:24px}
   .af input,.af textarea,.af select{font-size:16px}
 }
+.galeri-judul{margin:38px 0 14px;font-size:1.35rem}
+.galeri-item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px}
+.galeri-item img{width:96px;height:64px;object-fit:cover;border-radius:var(--r-md)}
+@media (max-width:600px){
+  .galeri-item{grid-template-columns:72px 1fr auto}
+  .galeri-item img{width:72px;height:54px}
+}

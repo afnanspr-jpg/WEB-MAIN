@@ -190,17 +190,18 @@
 
 <section class="sec alt" id="galeri"><div class="wrap">
   <header class="head rv"><h2>Galeri Puton</h2><p>Sembilan momen warga Padukuhan Puton. Klik foto untuk memperbesar.</p></header>
-  <div class="gal">
+  <div class="gal" id="galGrid">
     <button class="g" type="button"><img src="assets/img/galeri-1.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Anak-anak Puton memamerkan hasil mewarnai bersama pendamping." alt="Anak-anak dan pendamping memamerkan hasil mewarnai di pendapa" loading="lazy"></button>
     <button class="g" type="button"><img src="assets/img/galeri-2.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Gotong royong warga membuat campuran semen." alt="Warga bergotong royong membuat campuran semen di pinggir jalan" loading="lazy"></button>
     <button class="g" type="button"><img src="assets/img/galeri-3.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Warga berfoto bersama usai menanam bibit." alt="Warga berfoto bersama di antara bibit tanaman dalam pot" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-4.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Menanam bibit di wadah bekas." alt="Ibu-ibu menanam bibit ke dalam wadah bekas berisi tanah, ditemani seorang anak" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-5.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Kumpul warga di bawah pepohonan." alt="Warga duduk lesehan di atas tikar di bawah pepohonan" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-6.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Latihan gamelan warga." alt="Latihan gamelan dengan instrumen saron dan gendang di dalam balai" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-7.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Mahasiswa KKN bermain bersama anak-anak Puton." alt="Mahasiswa KKN mengajak anak-anak bermain di halaman rumah" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-8.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Kebersamaan di malam hari." alt="Kelompok mahasiswa berfoto bersama di pendapa pada malam hari" loading="lazy"></button>
-    <button class="g" type="button"><img src="assets/img/galeri-9.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Mengaji bersama." alt="Anak-anak mengaji bersama guru dengan kitab di hadapan mereka" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-4.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Menanam bibit di wadah bekas." alt="Ibu-ibu menanam bibit ke dalam wadah bekas berisi tanah, ditemani seorang anak" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-5.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Kumpul warga di bawah pepohonan." alt="Warga duduk lesehan di atas tikar di bawah pepohonan" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-6.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Latihan gamelan warga." alt="Latihan gamelan dengan instrumen saron dan gendang di dalam balai" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-7.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Mahasiswa KKN bermain bersama anak-anak Puton." alt="Mahasiswa KKN mengajak anak-anak bermain di halaman rumah" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-8.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Kebersamaan di malam hari." alt="Kelompok mahasiswa berfoto bersama di pendapa pada malam hari" loading="lazy"></button>
+    <button class="g extra" type="button"><img src="assets/img/galeri-9.webp" sizes="(max-width:760px) 50vw, 400px" data-c="Mengaji bersama." alt="Anak-anak mengaji bersama guru dengan kitab di hadapan mereka" loading="lazy"></button>
   </div>
+  <p class="galeri-actions" id="galeri-actions" hidden><button class="btn" id="galeri-toggle" type="button" aria-expanded="false" aria-controls="galGrid">Lihat Gallery Lengkap</button></p>
 </div></section>
 <dialog id="lb" aria-label="Galeri foto"><img src="assets/img/kali-opak.webp" alt=""><button class="nv prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button><button class="nv next" type="button" aria-label="Foto berikutnya">&rsaquo;</button><p></p><form method="dialog"><button class="btn gold">Tutup</button></form></dialog>
 
@@ -245,7 +246,7 @@
   addEventListener('load', () => {
     const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = next; document.body.append(s); };
     add('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js', () =>
-      add('assets/js/supabase-config.js', () => add('assets/js/kabar.js')));
+      add('assets/js/supabase-config.js', () => add('assets/js/kabar.js', () => add('assets/js/galeri.js'))));
   });
 </script>
 </body>
