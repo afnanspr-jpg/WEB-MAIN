@@ -47,7 +47,7 @@
   const vid = $('.slides video');
   if (vid) {
     if (calm) vid.pause();
-    else new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: 0.05 }).observe(vid);
+    else new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: 0.2 }).observe(vid);
   }
   if (G) gsap.set(['h1', '.lead', '.actions'], { visibility: 'visible' });
   if (M) {
@@ -91,7 +91,7 @@
   };
   const wipe = 'inset(0% 0% 100% 0%)';
   if (M) {
-    batch('h2, .head p, .quick .tile, .stats .wrap > div, .salam > :first-child, .salam > div > :not(h2):not(blockquote), .sec > .wrap > .cols > *, .sec > .cols > *, .trio .card, .g, .qa details, .fgrid > *, .fbottom > *', { y: 20 });
+    batch('h2, .head p, .quick .tile, .stats .wrap > div, .salam > :first-child, .salam > div > :not(h2):not(blockquote), .sec > .wrap > .cols > *, .sec > .cols > *, .trio .card, .qa details, .fgrid > *, .fbottom > *', { y: 20 });
   }
   $$('[data-tabs]').forEach((box) => {
     const tabs = $$('[role=tab]', box);

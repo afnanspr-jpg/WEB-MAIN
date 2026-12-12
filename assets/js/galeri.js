@@ -14,7 +14,7 @@
     if (error || !data || !data.length) return;
     grid.innerHTML = data.map((g, i) => {
       const cap = g.caption || 'Galeri Puton';
-      return `<button class="g${preview && i >= 3 ? ' extra' : ''}" type="button"><img src="${esc(g.image_url)}" sizes="(max-width:760px) 50vw, 400px" data-c="${esc(cap)}" alt="${esc(cap)}" loading="lazy"></button>`;
+      return `<button class="g${preview && i >= 3 ? ' extra' : ''}" type="button"><img src="${esc(g.image_url)}" sizes="(max-width:760px) 50vw, 400px" data-c="${esc(cap)}" alt="${esc(cap)}" loading="lazy" decoding="async"></button>`;
     }).join('');
   })();
   const lb = document.getElementById('lb');

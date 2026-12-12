@@ -170,7 +170,7 @@
         c.height = Math.max(1, Math.round(bmp.height * scale));
         c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
         blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.8));
-        if (!blob || blob.type !== 'image/webp') { blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85)); ext = 'jpg'; }
+        if (!blob || blob.type !== 'image/webp') { blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.75)); ext = 'jpg'; }
       } catch { blob = null; }
       if (!blob) { blob = file; ext = (file.name.split('.').pop() || 'jpg').toLowerCase(); }
       const path = 'galeri/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
