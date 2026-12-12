@@ -43,7 +43,7 @@
     if (!t) return;
     e.preventDefault();
     history.pushState(null, '', a.hash);
-    if (L) L.scrollTo(t, { offset: -56, duration: 1.4, easing: out4 });
+    if (L) L.scrollTo(t, { offset: -70, duration: 1.4, easing: out4 });
     else t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   }));
   fab.onclick = () => (L ? L.scrollTo(0, { duration: 1.6, easing: out4 }) : scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));

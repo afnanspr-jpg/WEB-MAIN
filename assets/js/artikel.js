@@ -24,7 +24,7 @@
     const desc = document.querySelector('meta[name="description"]');
     if (desc && data.excerpt) desc.setAttribute('content', data.excerpt);
     const html = window.marked ? marked.parse(data.content || '') : esc(data.content).replace(/\n/g, '<br>');
-    const safe = window.DOMPurify ? DOMPurify.sanitize(html) : html;
+    const safe = window.DOMPurify ? DOMPurify.sanitize(html) : esc(data.content || '').replace(/\n/g, '<br>');
     box.innerHTML = `
       <p class="artikel-kembali"><a href="index.html#kegiatan">&larr; Kabar dari Puton</a></p>
       ${data.category ? `<span class="tag">${esc(data.category)}</span>` : ''}

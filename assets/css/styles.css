@@ -108,11 +108,6 @@ p+p{margin-top:1em}
 h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:.98;color:var(--on-dark);letter-spacing:-.035em;text-wrap:balance}
 .lead{margin-top:20px;font-size:1.05rem;color:var(--on-dark-mut)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.dots{display:flex;gap:6px;margin-top:38px}
-.dots button{width:26px;height:6px;padding:0;border:0;border-radius:var(--r-full);background:var(--dark-line);cursor:pointer;transition:background var(--dur) var(--ease),width var(--dur) var(--ease)}
-.dots button.on{width:38px;background:var(--gold)}
-.credit{position:absolute;right:16px;bottom:16px;z-index:3;max-width:48%;padding:6px 12px;border-radius:var(--r-full);background:var(--deep);color:var(--on-dark-mut);font-size:.72rem}
-.credit:empty{display:none}
 
 /* jalan pintas, statistik */
 .quick{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(16px,2.4vw,22px)}
@@ -289,7 +284,6 @@ details p{margin:0;padding:0 44px 14px 0;color:var(--mut)}
   .slides::after{display:none}
   .hero-in{padding:40px 0 64px}
   .hero-in>*{max-width:34rem}
-  .credit{top:calc(40svh - 34px);bottom:auto;right:auto;left:16px;max-width:none}
   .stats{margin-inline:10px}
   h1{font-size:clamp(2.5rem,10vw,3.6rem)}
 }
@@ -322,7 +316,7 @@ details p{margin:0;padding:0 44px 14px 0;color:var(--mut)}
   .quick,.motto .mat{grid-template-columns:1fr}
 }
 @media (max-width:360px){.quick,.gal{grid-template-columns:1fr}.stats b{font-size:2rem}}
-@media (max-height:480px) and (orientation:landscape){.hero{min-height:0}.hero-in{padding:32px 0 56px}h1{font-size:2.2rem}.lead{margin-top:14px;font-size:1rem}.actions{margin-top:20px}.dots{margin-top:20px}}
+@media (max-height:480px) and (orientation:landscape){.hero{min-height:0}.hero-in{padding:32px 0 56px}h1{font-size:2.2rem}.lead{margin-top:14px;font-size:1rem}.actions{margin-top:20px}}
 @media (hover:none){.g:hover img{transform:none}.tile:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}

@@ -1,0 +1,5 @@
+.playwright-mcp
+docs
+_preview.html
+README.md
+.wrangler
