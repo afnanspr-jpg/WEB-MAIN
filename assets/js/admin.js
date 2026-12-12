@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const db = window.SUPABASE_DB;
   const fmt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const login = $('#login'), dash = $('#dash'), listBox = $('#daftar'), editor = $('#editor'), form = $('#form');

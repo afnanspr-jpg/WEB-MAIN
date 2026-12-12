@@ -2,7 +2,7 @@
   'use strict';
   const box = document.getElementById('artikel');
   if (!box || !window.supabase) return;
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const db = window.SUPABASE_DB;
   const fmt = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slug = new URLSearchParams(location.search).get('slug');
