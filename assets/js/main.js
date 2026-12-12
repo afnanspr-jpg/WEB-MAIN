@@ -149,8 +149,7 @@
   /* Galeri: 3 foto tampil dulu, tombol membuka sisanya; lightbox hanya foto yang terlihat */
   const lb = $('#lb'), big = $('img', lb);
   let gi = 0, sx = 0;
-  const galGrid = $('.gal'), galActions = $('#galeri-actions');
-  if (galActions) galActions.hidden = false;
+  const galGrid = $('.gal');
   const visibleGal = () => $$('.g img', galGrid).filter((img) => getComputedStyle(img.parentNode).display !== 'none');
   const view = (n, d = 0) => {
     const gs = visibleGal();
@@ -160,14 +159,6 @@
     if (M) gsap.from(big, { x: d * 100, rotate: d ? d * 2 : -3, scale: d ? 0.92 : 0.8, duration: 0.7, ease: 'power4.out', clearProps: 'transform' });
   };
   document.addEventListener('click', (e) => {
-    const tgl = e.target.closest('#galeri-toggle');
-    if (tgl) {
-      const open = galGrid.classList.toggle('open');
-      tgl.setAttribute('aria-expanded', open);
-      tgl.textContent = open ? 'Tutup Gallery' : 'Lihat Gallery Lengkap';
-      if (G) ScrollTrigger.refresh();
-      return;
-    }
     const gbtn = e.target.closest('.gal .g');
     if (!gbtn) return;
     const img = gbtn.querySelector('img');
