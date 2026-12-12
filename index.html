@@ -244,9 +244,9 @@
 <!-- Kabar dimuat setelah halaman siap: Supabase tidak menahan render maupun animasi. -->
 <script defer>
   addEventListener('load', () => {
-    const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = next; document.body.append(s); };
-    add('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js', () =>
-      add('assets/js/supabase-config.js', () => add('assets/js/kabar.js', () => add('assets/js/galeri.js'))));
+    const add = (src, next, integrity) => { const s = document.createElement('script'); s.src = src; if (integrity) { s.integrity = integrity; s.crossOrigin = 'anonymous'; } s.onload = next; s.onerror = next; document.body.append(s); };
+    add('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js', () =>
+      add('assets/js/supabase-config.js', () => add('assets/js/kabar.js', () => add('assets/js/galeri.js'))), 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV');
   });
 </script>
 </body>

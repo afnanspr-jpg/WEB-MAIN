@@ -28,17 +28,6 @@
     if (error) msg('#pesan', error.message, false);
   });
 
-  $('#daftarForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const { error } = await db.auth.signUp({
-      email: f.get('email').trim(),
-      password: f.get('password'),
-      options: { emailRedirectTo: location.origin + '/admin.html' }
-    });
-    msg('#pesan', error ? error.message : 'Akun dibuat. Cek email untuk konfirmasi, lalu masuk.', !error);
-  });
-
   $('#keluar').addEventListener('click', () => db.auth.signOut());
 
   $('#gantiSandi').addEventListener('submit', async (e) => {
