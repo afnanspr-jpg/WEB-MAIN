@@ -56,33 +56,15 @@
     return $$('.w > span', el);
   };
 
-  /* Hero: pergantian foto dengan tirai clip-path */
-  const slides = $$('.slides img'), dots = $('.dots'), credit = $('.credit');
-  let cur = 0, timer;
-  const mark = () => { $$('button', dots).forEach((d, k) => d.classList.toggle('on', k === cur)); credit.textContent = slides[cur].dataset.c; };
-  const show = (i) => {
-    i = (i + slides.length) % slides.length;
-    if (i === cur) return;
-    const n = slides[i], p = slides[cur];
-    cur = i; mark();
-    if (!M) { slides.forEach((s, k) => { s.style.visibility = k === i ? 'visible' : 'hidden'; }); return; }
-    gsap.killTweensOf(slides);
-    gsap.set(slides, { zIndex: 0 });
-    gsap.set(p, { zIndex: 1 });
-    gsap.set(n, { zIndex: 2, visibility: 'visible', clipPath: 'inset(0% 0% 0% 100%)' });
-    gsap.to(n, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power4.inOut', onComplete: () => slides.forEach((s) => { if (s !== n) s.style.visibility = 'hidden'; }) });
-  };
-  const play = () => { clearInterval(timer); if (!calm) timer = setInterval(() => show(cur + 1), 6500); };
-  slides.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1));
-    b.onclick = () => { show(i); play(); };
-    dots.append(b);
-  });
-  mark(); play();
+  /* Hero: satu video latar; berhenti saat di luar layar atau gerak dikurangi */
+  const vid = $('.slides video');
+  if (vid) {
+    if (calm) vid.pause();
+    else new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }), { threshold: 0.05 }).observe(vid);
+  }
 
   /* Pembuka hero: satu gerak pendek, bukan koreografi panjang */
-  if (G) gsap.set(['h1', '.lead', '.actions', '.dots'], { visibility: 'visible' });
+  if (G) gsap.set(['h1', '.lead', '.actions'], { visibility: 'visible' });
   if (M) {
     const words = split($('h1'));
     gsap.timeline({ defaults: { ease: 'power3.out' } })

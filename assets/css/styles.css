@@ -63,7 +63,7 @@ p+p{margin-top:1em}
 .head p{margin-top:14px;color:var(--mut);font-size:1.05rem}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .05em .16em}
 .w>span{display:inline-block}
-.js h1,.js .lead,.js .actions,.js .dots{visibility:hidden}
+.js h1,.js .lead,.js .actions{visibility:hidden}
 
 /* tombol, kartu */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border:1px solid var(--green);border-radius:var(--r-full);background:var(--green);color:var(--on-dark);font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -102,8 +102,7 @@ p+p{margin-top:1em}
 .hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:center;margin:0 clamp(0px,1.2vw,16px);border-radius:var(--r-xl);background:var(--deep);color:var(--on-dark);overflow:hidden}
 .slides{position:absolute;top:0;bottom:0;right:0;width:56%;background:var(--deep)}
 .slides::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--dark-line)}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;will-change:clip-path}
-.slides img:first-child{visibility:visible}
+.slides video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--deep)}
 .hero-in{position:relative;z-index:2;padding:clamp(88px,11vw,150px) 0 clamp(100px,12vw,160px)}
 .hero-in>*{max-width:min(34rem,40%)}
 h1{font-size:clamp(3rem,6.6vw,5.6rem);line-height:.98;color:var(--on-dark);letter-spacing:-.035em;text-wrap:balance}
