@@ -109,6 +109,7 @@ Tabel `articles` menyimpan judul, slug, ringkasan, isi Markdown, gambar, kategor
 - **`sitemap.xml`** hanya memuat halaman yang dapat diindeks (beranda dan galeri) beserta gambar, dan **`robots.txt`** menunjuk ke sana, menutup `/admin`, serta mendeklarasikan [Content Signals](https://contentsignals.org) (`search=yes, ai-input=yes, ai-train=no`).
 - **`llms.txt`** merangkum situs untuk LLM/AI agent, ditautkan dengan `<link rel="describedby">`, dan didaftarkan di manifest **ARD** (`.well-known/ard.json`) sesuai spesifikasi [Agentic Resource Discovery](https://agenticresourcediscovery.org).
 - **API Catalog**: `.well-known/api-catalog` (RFC 9727, `application/linkset+json`) menautkan `service-desc` ke spesifikasi OpenAPI `.well-known/openapi.json` dan `service-doc` ke `llms.txt`.
+- **auth.md**: `/auth.md` menjelaskan ke agen bahwa situs tidak menerbitkan kredensial (akses anonim), tanpa OAuth atau pendaftaran agen.
 - **Link headers**: middleware menambahkan header `Link` di beranda (`api-catalog`, `service-desc` ke `openapi.json`, `service-doc` ke `llms.txt`) sesuai RFC 8288/RFC 9727.
 - **Markdown for Agents**: `functions/_middleware.js` melakukan negosiasi konten — permintaan dengan `Accept: text/markdown` menerima versi markdown halaman (`Content-Type: text/markdown`, `Vary: Accept`, `x-markdown-tokens`), sedangkan peramban tetap menerima HTML.
 
