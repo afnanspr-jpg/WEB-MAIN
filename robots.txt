@@ -3,6 +3,10 @@
 User-agent: *
 Allow: /
 
+# Content Signals (https://contentsignals.org): izinkan situs muncul di
+# mesin pencari dan jawaban AI, tapi konten tidak dipakai untuk pelatihan model.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 # Dashboard admin: bukan konten publik.
 Disallow: /admin
 

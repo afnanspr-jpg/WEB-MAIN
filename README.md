@@ -66,7 +66,7 @@ WEB-MAIN/
 ├── llms.txt                 # ringkasan situs untuk LLM/AI agent
 ├── _headers                 # header HTTP, Content-Type, cache (Cloudflare Pages)
 ├── functions/
-│   └── _middleware.js       # redirect 301 pages.dev → padukuhanputon.page
+│   └── _middleware.js       # redirect 301 pages.dev, negosiasi Accept: text/markdown
 ├── .well-known/
 │   └── ard.json             # manifest Agentic Resource Discovery
 ├── assets/
@@ -104,10 +104,11 @@ Tabel `articles` menyimpan judul, slug, ringkasan, isi Markdown, gambar, kategor
 
 ## 🔎 SEO & AI discovery
 
-- **Satu domain utama**: semua URL kanonis, Open Graph, dan JSON-LD menunjuk ke `https://padukuhanputon.page`. Alamat `*.pages.dev` dialihkan **301** oleh `functions/_middleware.js`.
+- **Satu domain utama**: semua URL kanonis, Open Graph, dan JSON-LD menunjuk ke `https://padukuhanputon.page`. Alamat `*.pages.dev` dan `www.padukuhanputon.page` dialihkan **301** oleh `functions/_middleware.js`.
 - **JSON-LD** di beranda: `WebSite`, `AdministrativeArea` (lokasi & kode pos), `TouristAttraction` (Watu Ngelak), dan `FAQPage` sesuai pertanyaan yang tampil.
-- **`sitemap.xml`** hanya memuat halaman yang dapat diindeks (beranda dan galeri) beserta gambar, dan **`robots.txt`** menunjuk ke sana serta menutup `/admin`.
+- **`sitemap.xml`** hanya memuat halaman yang dapat diindeks (beranda dan galeri) beserta gambar, dan **`robots.txt`** menunjuk ke sana, menutup `/admin`, serta mendeklarasikan [Content Signals](https://contentsignals.org) (`search=yes, ai-input=yes, ai-train=no`).
 - **`llms.txt`** merangkum situs untuk LLM/AI agent, ditautkan dengan `<link rel="describedby">`, dan didaftarkan di manifest **ARD** (`.well-known/ard.json`) sesuai spesifikasi [Agentic Resource Discovery](https://agenticresourcediscovery.org).
+- **Markdown for Agents**: `functions/_middleware.js` melakukan negosiasi konten — permintaan dengan `Accept: text/markdown` menerima versi markdown halaman (`Content-Type: text/markdown`, `Vary: Accept`, `x-markdown-tokens`), sedangkan peramban tetap menerima HTML.
 
 ## 🚀 Menjalankan lokal
 
@@ -124,7 +125,7 @@ npx serve .
 
 ## ☁️ Deployment · Cloudflare Pages
 
-Situs terpasang di Cloudflare Pages: **[padukuhanputon.page](https://padukuhanputon.page)**. Alamat `padukuhanputon.pages.dev` dialihkan 301 ke domain utama lewat `functions/_middleware.js`.
+Situs terpasang di Cloudflare Pages: **[padukuhanputon.page](https://padukuhanputon.page)**. Alamat `padukuhanputon.pages.dev` dan `www.padukuhanputon.page` dialihkan 301 ke domain utama lewat `functions/_middleware.js`.
 
 ```bash
 npx wrangler login
