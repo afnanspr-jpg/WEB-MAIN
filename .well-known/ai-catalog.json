@@ -1,0 +1,80 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Padukuhan Puton",
+    "identifier": "urn:air:padukuhanputon.page"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:padukuhanputon.page:site:profil",
+      "displayName": "Padukuhan Puton",
+      "type": "application/llms-txt",
+      "url": "https://padukuhanputon.page/llms.txt",
+      "description": "Profil digital Padukuhan Puton, padukuhan di Trimulyo, Jetis, Bantul, D.I. Yogyakarta, termasuk wisata Watu Ngelak, lembaga warga, galeri, dan kabar terbaru.",
+      "representativeQueries": [
+        "di mana padukuhan puton berada",
+        "apa itu desa wisata watu ngelak",
+        "lembaga warga apa saja yang ada di padukuhan puton",
+        "berapa jumlah warga padukuhan puton"
+      ],
+      "capabilities": [
+        "profil",
+        "wisata",
+        "galeri",
+        "kabar",
+        "lembaga"
+      ],
+      "tags": [
+        "padukuhan",
+        "puton",
+        "trimulyo",
+        "jetis",
+        "bantul",
+        "yogyakarta",
+        "desa-wisata",
+        "watu-ngelak"
+      ],
+      "metadata": {
+        "language": "id",
+        "kabupaten": "Bantul",
+        "provinsi": "Daerah Istimewa Yogyakarta",
+        "website": "https://padukuhanputon.page/"
+      }
+    },
+    {
+      "identifier": "urn:air:padukuhanputon.page:api:openapi",
+      "displayName": "Padukuhan Puton Site API",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://padukuhanputon.page/.well-known/openapi.json",
+      "description": "Deskripsi OpenAPI 3.1 endpoint publik situs: halaman utama, galeri, artikel, llms.txt, sitemap.xml, robots.txt, dan /api/kabar. Konten dapat dibaca sebagai markdown lewat Accept: text/markdown.",
+      "representativeQueries": [
+        "endpoint publik apa saja yang tersedia di padukuhanputon.page",
+        "bagaimana cara mengambil kabar terbaru padukuhan puton sebagai json",
+        "bagaimana meminta halaman padukuhan puton dalam format markdown"
+      ]
+    },
+    {
+      "identifier": "urn:air:padukuhanputon.page:doc:api-catalog",
+      "displayName": "Padukuhan Puton API Catalog",
+      "type": "application/linkset+json",
+      "url": "https://padukuhanputon.page/.well-known/api-catalog",
+      "description": "Katalog API RFC 9727 (linkset) yang menautkan beranda, deskripsi layanan OpenAPI, dan dokumentasi llms.txt.",
+      "representativeQueries": [
+        "di mana katalog api padukuhan puton",
+        "dokumentasi layanan padukuhan puton dalam format mesin"
+      ]
+    },
+    {
+      "identifier": "urn:air:padukuhanputon.page:doc:auth",
+      "displayName": "Padukuhan Puton auth.md",
+      "type": "text/markdown",
+      "url": "https://padukuhanputon.page/auth.md",
+      "description": "Dokumen auth.md yang menjelaskan bahwa situs ini hanya mendukung pembacaan anonim: tidak ada pendaftaran agen, server otorisasi, atau kredensial yang diterbitkan.",
+      "representativeQueries": [
+        "apakah padukuhan puton butuh kredensial untuk diakses agen",
+        "bagaimana agen mengakses padukuhanputon.page",
+        "apakah padukuhan puton menyediakan pendaftaran agen"
+      ]
+    }
+  ]
+}

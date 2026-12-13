@@ -13,4 +13,7 @@ Disallow: /admin
 # LLM/AI agents: ringkasan situs tersedia di /llms.txt
 # (robots.txt tidak memiliki direktif resmi untuk llms.txt)
 
+# Agentic Resource Discovery (ARD): manifest katalog agen.
+Agentmap: https://padukuhanputon.page/.well-known/ai-catalog.json
+
 Sitemap: https://padukuhanputon.page/sitemap.xml
