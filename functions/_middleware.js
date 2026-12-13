@@ -7,10 +7,28 @@ export async function onRequest(context) {
     return Response.redirect(CANONICAL_ORIGIN + url.pathname + url.search, 301);
   }
   const response = await context.next();
-  // Markdown for Agents: Accept: text/markdown -> representasi markdown halaman HTML.
   if (context.request.method !== 'GET') return response;
-  if (!wantsMarkdown(context.request.headers.get('Accept') || '')) return response;
-  return asMarkdown(response, url);
+  // Link headers (RFC 8288/RFC 9727) untuk penemuan sumber daya mesin di beranda.
+  const withLinks = addDiscoveryLinks(response, url);
+  // Markdown for Agents: Accept: text/markdown -> representasi markdown halaman HTML.
+  if (!wantsMarkdown(context.request.headers.get('Accept') || '')) return withLinks;
+  return asMarkdown(withLinks, url);
+}
+
+// Relasi terdaftar menuju sumber daya yang dapat dibaca mesin.
+const DISCOVERY_LINKS = [
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '</.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"',
+  '</llms.txt>; rel="service-doc"; type="text/plain"',
+];
+
+function addDiscoveryLinks(response, url) {
+  if (url.pathname !== '/' || !response.ok) return response;
+  const type = response.headers.get('Content-Type') || '';
+  if (!type.includes('text/html') && !type.includes('text/markdown')) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Link', DISCOVERY_LINKS.join(', '));
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 // text/markdown diminta eksplisit dan tidak kalah prioritas dari text/html.
@@ -37,6 +55,8 @@ async function asMarkdown(response, url) {
   const headers = new Headers();
   const cache = response.headers.get('Cache-Control');
   if (cache) headers.set('Cache-Control', cache);
+  const link = response.headers.get('Link');
+  if (link) headers.set('Link', link);
   headers.set('Content-Type', 'text/markdown; charset=utf-8');
   headers.set('Vary', 'Accept');
   headers.set('x-markdown-tokens', String(Math.ceil(markdown.length / 4)));
