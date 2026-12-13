@@ -1,0 +1,125 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Padukuhan Puton Site API",
+    "version": "1.0.0",
+    "description": "Konten publik situs Padukuhan Puton dalam format yang ramah agen: halaman HTML dengan negosiasi markdown, ringkasan situs, peta situs, dan kabar warga dari basis data.",
+    "contact": { "url": "https://padukuhanputon.page/" },
+    "license": { "name": "Content of Padukuhan Puton", "identifier": "LicenseRef-All-Rights-Reserved" }
+  },
+  "servers": [{ "url": "https://padukuhanputon.page" }],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getHomePage",
+        "summary": "Beranda: profil padukuhan, lembaga warga, wisata Watu Ngelak, galeri, FAQ.",
+        "parameters": [{ "$ref": "#/components/parameters/Accept" }],
+        "responses": {
+          "200": { "$ref": "#/components/responses/Page" },
+          "301": { "$ref": "#/components/responses/Redirect" }
+        }
+      }
+    },
+    "/galeri": {
+      "get": {
+        "operationId": "getGalleryPage",
+        "summary": "Halaman galeri foto kegiatan warga.",
+        "parameters": [{ "$ref": "#/components/parameters/Accept" }],
+        "responses": { "200": { "$ref": "#/components/responses/Page" } }
+      }
+    },
+    "/artikel": {
+      "get": {
+        "operationId": "getArticlesPage",
+        "summary": "Halaman kabar; daftar artikel dimuat dinamis.",
+        "parameters": [{ "$ref": "#/components/parameters/Accept" }],
+        "responses": { "200": { "$ref": "#/components/responses/Page" } }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "operationId": "getLlmsTxt",
+        "summary": "Ringkasan situs dalam format llms.txt untuk LLM dan agen.",
+        "responses": {
+          "200": { "description": "Ringkasan situs.", "content": { "text/plain": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "operationId": "getSitemap",
+        "summary": "Peta situs XML halaman yang dapat diindeks.",
+        "responses": {
+          "200": { "description": "Peta situs.", "content": { "application/xml": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/robots.txt": {
+      "get": {
+        "operationId": "getRobots",
+        "summary": "Aturan crawler, Content Signals, dan lokasi sitemap.",
+        "responses": {
+          "200": { "description": "robots.txt", "content": { "text/plain": { "schema": { "type": "string" } } } }
+        }
+      }
+    },
+    "/api/kabar": {
+      "get": {
+        "operationId": "listKabar",
+        "summary": "Kabar warga yang sudah terbit (judul, slug, ringkasan, kategori, tanggal).",
+        "description": "Dibaca langsung dari basis data publik Supabase memakai kunci anon yang dipublikasikan di situs (assets/js/supabase-config.js). Hanya artikel berstatus published.",
+        "externalDocs": { "description": "Ringkasan API Supabase", "url": "https://supabase.com/docs/reference/javascript" },
+        "parameters": [
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 10, "maximum": 100 } },
+          { "name": "slug", "in": "query", "schema": { "type": "string" }, "description": "Ambil satu artikel berdasarkan slug." }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daftar kabar.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": { "type": "string" },
+                      "slug": { "type": "string" },
+                      "excerpt": { "type": "string" },
+                      "category": { "type": "string" },
+                      "published_at": { "type": "string", "format": "date-time" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Accept": {
+        "name": "Accept",
+        "in": "header",
+        "required": false,
+        "description": "Kirim text/markdown untuk menerima representasi markdown halaman.",
+        "schema": { "type": "string", "examples": ["text/markdown", "text/html"] }
+      }
+    },
+    "responses": {
+      "Page": {
+        "description": "Halaman HTML, atau markdown bila Accept: text/markdown (header Vary: Accept, x-markdown-tokens).",
+        "content": {
+          "text/html": { "schema": { "type": "string" } },
+          "text/markdown": { "schema": { "type": "string" } }
+        }
+      },
+      "Redirect": {
+        "description": "Pengalihan permanen ke domain utama.",
+        "headers": { "Location": { "schema": { "type": "string" } } }
+      }
+    }
+  }
+}

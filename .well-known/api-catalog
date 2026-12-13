@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://padukuhanputon.page/",
+      "service-desc": [
+        {
+          "href": "https://padukuhanputon.page/.well-known/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://padukuhanputon.page/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://padukuhanputon.page/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
